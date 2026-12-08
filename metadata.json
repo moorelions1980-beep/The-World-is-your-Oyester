@@ -1,0 +1,6 @@
+{
+  "name": "Woody Family Cars Bankruptcy Fair Dealings",
+  "description": "Helping individuals and families get a reliable, inspected vehicle while in Chapter 7 or Chapter 13 bankruptcy—with fair financing, transparent pricing, and genuine care.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
