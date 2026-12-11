@@ -5,14 +5,34 @@ export interface PillarItem {
   highlights: string[];
 }
 
-export interface BankruptcyPathway {
-  id: 'ch7-open' | 'ch13-trustee' | 'post-discharge';
+export type CreditPathwayId =
+  | 'prime-720'
+  | 'rebuilding-600'
+  | 'sub-500'
+  | 'bankruptcy-ch7-13';
+
+export interface CreditPathway {
+  id: CreditPathwayId;
   label: string;
+  scoreRange: string;
   headline: string;
   description: string;
   timelineNote: string;
   approvalFocus: string;
   requirements: string[];
+}
+
+export interface HistoryBulletGroup {
+  era: string;
+  title: string;
+  bullets: string[];
+}
+
+export interface CustomerPhoto {
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
 }
 
 export interface TestimonialItem {
@@ -29,10 +49,10 @@ export interface FaqItem {
 }
 
 export const CONTACT_INFO = {
-  companyFull: 'Woody Family Cars Bankruptcy Fair Dealings',
+  companyFull: 'Woody Family Cars · A Local Family Dealership',
   companyShort: 'Woody Family Cars',
   advisorName: 'Manny Lopez',
-  advisorTitle: 'Senior Bankruptcy Auto & Financing Specialist · 43 Years Experience',
+  advisorTitle: 'Senior Auto & Special Finance Specialist · 43 Years Experience',
   experienceYears: 43,
   phoneDisplay: '(405) 401 7768',
   phoneRaw: '(405) 401 7768',
@@ -44,12 +64,6 @@ export const CONTACT_INFO = {
   serviceArea: 'Moore, OK & Madill, Oklahoma · Woody Family Cars & Woody Ford Network',
   hours: 'Mon – Sat, 9:00 AM – 7:00 PM (Call or Text Manny Directly)',
 };
-
-export interface HistoryBulletGroup {
-  era: string;
-  title: string;
-  bullets: string[];
-}
 
 export const WOODY_FORD_HISTORY: HistoryBulletGroup[] = [
   {
@@ -72,122 +86,133 @@ export const WOODY_FORD_HISTORY: HistoryBulletGroup[] = [
   },
 ];
 
-export interface CustomerPhoto {
-  src: string;
-  alt: string;
-  title: string;
-  caption: string;
-}
-
 export const CUSTOMER_DELIVERY_PHOTOS: CustomerPhoto[] = [
   {
     src: '/assets/aistudio/c1_9ad1511c.jpg',
     alt: 'Happy customers standing beside their black Kia sedan at Woody Family Cars',
     title: 'Real Families Moving Forward',
-    caption: 'Dependable commuter sedans ready for a fresh start.',
+    caption: 'Dependable commuter cars ready for every budget.',
   },
   {
     src: '/assets/aistudio/c2_80901337.jpg',
     alt: 'Smiling customers outside Woody Family Cars with Dodge Chargers and pickup truck',
     title: 'Woody Family Cars Showroom',
-    caption: 'Cars, SUVs & trucks with straight, fair dealings.',
+    caption: 'Cars, SUVs & trucks with warm, straight-up service.',
   },
   {
     src: '/assets/aistudio/c3_abc0f20b.webp',
     alt: 'Happy couple holding keys in front of their car under the Woody Family Cars sign',
-    title: 'Keys in Hand · Stress-Free Delivery',
-    caption: 'Backed by Manny Lopez and 43 years of experience.',
+    title: 'Welcome to the Family',
+    caption: '43 years of Manny Lopez helping buyers drive home happy.',
   },
 ];
 
 export const WHY_CHOOSE_PILLARS: PillarItem[] = [
   {
     number: '01',
-    title: '43 Years of Hands-On Experience',
+    title: '43 Years of Personal Guidance',
     summary:
-      'Manny Lopez brings 43 years of automotive and special-finance experience to every conversation—knowing exactly which lenders, banks, and terms work best for buyers in bankruptcy.',
+      'Manny Lopez brings 43 years of automotive and financing experience to your corner—listening to your story, respecting your budget, and matching you with the right lender whether your credit is 720+ or sub-500.',
     highlights: [
-      '43 years guiding Oklahoma & regional families into dependable vehicles',
-      'Personal, one-on-one help directly with Manny Lopez at (405) 401 7768',
-      'Backed by Woody Family Cars (Moore, OK) & Woody Ford (Madill, OK)',
+      '43 years helping Oklahoma neighbors and families drive with confidence',
+      'Speak directly with Manny Lopez at (405) 401 7768—no call centers',
+      'Rooted in Woody Family Cars (Moore, OK) & Woody Ford (Madill, OK)',
     ],
   },
   {
     number: '02',
-    title: 'Cars, SUVs & Trucks Ready to Drive',
+    title: 'All Credit Welcome: 720+ to Sub-500',
     summary:
-      'Whether you need a fuel-saving commuter car, a roomy family SUV, or a dependable half-ton pickup truck for work, every vehicle is inspected and priced fairly.',
+      'Life happens, and no two buyers have the same credit report. From top-tier 720+ bank rates to bruised credit, sub-500 scores, and open bankruptcy, everyone gets treated like family.',
     highlights: [
-      'Wide selection of quality Cars, SUVs, and Work-Ready Trucks',
-      'Full mechanical inspection and vehicle history report before you sign',
-      'Reliable daily transportation priced to satisfy lender & trustee caps',
+      'Competitive prime bank & credit union rates for 720+ credit scores',
+      'Warm, judgment-free second-chance approvals for 500–699 & sub-500',
+      'Experienced Chapter 7 & Chapter 13 trustee support when needed',
     ],
   },
   {
     number: '03',
-    title: 'Fair & Transparent Bankruptcy Dealings',
+    title: 'Cars, SUVs & Trucks Ready to Drive',
     summary:
-      'No inflated sticker prices, no hidden dealer add-ons, and zero judgment. We walk you through every number upfront in plain English.',
+      'Whether you need a fuel-saving commuter car, a comfortable family SUV, or a hard-working pickup truck, every vehicle is inspected, cleanly presented, and priced honestly.',
     highlights: [
-      'Same-day Chapter 13 trustee buyer’s orders prepared for your attorney',
-      'Lender options for open Chapter 7, Chapter 13, and post-discharge',
-      'Written out-the-door pricing before making any commitment',
+      'Quality selection of Cars, Family SUVs, and Work-Ready Trucks',
+      'Full mechanical inspection and clear vehicle history upfront',
+      'Written out-the-door numbers with zero surprise add-ons',
     ],
   },
   {
     number: '04',
-    title: 'Built to Help You Rebuild Credit',
+    title: 'A Handshake That Still Means Something',
     summary:
-      'Getting a vehicle while in bankruptcy should move your life forward—not hold you back. We focus on comfortable monthly payments that rebuild your financial footing.',
+      'Buying a vehicle shouldn’t feel cold, rushed, or stressful. We take the time to explain every option in plain English so you drive off feeling proud of your deal.',
     highlights: [
-      'Payments reported to major credit bureaus to rebuild your score',
-      'Flexible down payment and trade-in solutions',
-      'Stress-free buying experience from first phone call to handing over the keys',
+      'Payments reported to major credit bureaus to build or strengthen credit',
+      'Flexible down payment and fair trade-in appraisals',
+      'Friendly local family support before, during, and long after the sale',
     ],
   },
 ];
 
-export const BANKRUPTCY_PATHWAYS: BankruptcyPathway[] = [
+export const CREDIT_PATHWAYS: CreditPathway[] = [
   {
-    id: 'ch7-open',
-    label: 'Open or Recent Chapter 7',
-    headline: 'Get approved with steady income—even right after your 341 meeting',
+    id: 'prime-720',
+    label: '720+ Strong Credit',
+    scoreRange: '720+ Credit Score',
+    headline: 'Low prime rates, fast approvals, and zero dealership runaround',
     description:
-      'Whether your previous vehicle was surrendered in Chapter 7 or you are waiting on your discharge letter, Manny Lopez uses 43 years of lender relationships to focus on your current paycheck and stability—not your past credit score.',
-    timelineNote: 'Same-day pre-review · 24–48 hr typical approval',
-    approvalFocus: 'Current paystubs + proof of residence',
+      'If you have worked hard to build 720+ credit, you deserve transparent pricing, competitive national bank and credit union financing, and a relaxed family experience without hours spent in a finance office.',
+    timelineNote: 'Same-day funding · Competitive prime rates',
+    approvalFocus: 'Best available lender rate + clean trade-in value',
     requirements: [
-      'Recent 30 days of paystubs or verifiable steady income',
+      'Access to major national banks and local Oklahoma credit unions',
+      'Upfront, transparent out-the-door pricing with zero hidden fees',
+      'Quick, low-stress paperwork handled directly with Manny',
+    ],
+  },
+  {
+    id: 'rebuilding-600',
+    label: '550 – 719 Rebuilding Credit',
+    scoreRange: '550 – 719 Credit Score',
+    headline: 'Comfortable payments designed to lift your credit score higher',
+    description:
+      'Whether you have a few past bumps, high balances, or limited credit history, Manny’s 43 years of lender relationships help secure fair terms that fit your monthly paycheck and build positive momentum.',
+    timelineNote: 'Flexible terms · Reports to all 3 bureaus',
+    approvalFocus: 'Income stability + comfortable monthly budget',
+    requirements: [
+      'Recent paystubs or verifiable monthly household income',
       'Valid driver’s license and current proof of residence',
-      'Copy of bankruptcy petition or 341 meeting notice (if still open)',
+      'On-time payments reported monthly to Equifax, Experian & TransUnion',
     ],
   },
   {
-    id: 'ch13-trustee',
-    label: 'Open Chapter 13 (Trustee Approval)',
-    headline: 'We prepare the exact paperwork your attorney & trustee need',
+    id: 'sub-500',
+    label: 'Sub-500 Fresh Start',
+    scoreRange: 'Sub-500 Credit Score',
+    headline: 'Real approvals for sub-500 credit—no judgment, just solutions',
     description:
-      'Buying a car, SUV, or truck while in an active Chapter 13 plan requires court or trustee permission. With 43 years in the business, Manny prepares a clean, itemized Buyer’s Order, payment sheet, and inspection report tailored to trustee rules.',
+      'Turned down elsewhere because of a sub-500 score, past repossession, or medical bills? We look at who you are today—your job, your family’s needs, and a dependable car, SUV, or truck you can comfortably afford.',
+    timelineNote: 'Same-day review · Real people, not algorithms',
+    approvalFocus: 'Current paycheck + steady residence',
+    requirements: [
+      'Last 30 days of paystubs or verifiable steady income',
+      'Driver’s license and proof of address (utility bill or lease)',
+      'Flexible down payment or trade-in options structured around your budget',
+    ],
+  },
+  {
+    id: 'bankruptcy-ch7-13',
+    label: 'Chapter 7 & Chapter 13',
+    scoreRange: 'Open or Discharged Bankruptcy',
+    headline: 'Smooth Chapter 7 & Chapter 13 trustee approvals handled with care',
+    description:
+      'Need a reliable vehicle during an open Chapter 7, an active Chapter 13 plan, or after discharge? With 43 years in the business, Manny prepares clean, itemized Buyer’s Orders for your attorney and pairs you with fresh-start lenders.',
     timelineNote: 'Trustee packet prepared in 1 business day',
-    approvalFocus: 'Trustee authorization letter + steady plan payments',
+    approvalFocus: 'Attorney/trustee packet + steady income',
     requirements: [
-      'Clean itemized Buyer’s Order formatted for your bankruptcy attorney',
-      'Cars, SUVs & Trucks priced within standard trustee payment caps',
-      'Hold placed on your chosen vehicle while trustee motion is reviewed',
-    ],
-  },
-  {
-    id: 'post-discharge',
-    label: 'Post-Discharge Fresh Start',
-    headline: 'Rebuild your credit score with fair rates and zero predatory traps',
-    description:
-      'Once your bankruptcy is discharged, an affordable, on-time auto loan on a reliable car, SUV, or truck is one of the fastest ways to rebuild credit. We never inflate prices or lock you into unfair contracts.',
-    timelineNote: 'Drive home same day · Credit bureau reporting',
-    approvalFocus: 'Discharge papers + comfortable monthly budget',
-    requirements: [
-      'Copy of your Chapter 7 or Chapter 13 discharge order',
-      'Payments reported monthly to Equifax, Experian & TransUnion',
-      'Flexible down payment options with zero early-payoff penalties',
+      'Itemized Buyer’s Order formatted for your Chapter 13 attorney & trustee',
+      'Chapter 7 approvals available right after your 341 meeting or discharge',
+      'Reliable Cars, SUVs & Trucks priced to satisfy lender & trustee guidelines',
     ],
   },
 ];
@@ -245,33 +270,33 @@ export const TESTIMONIALS: TestimonialItem[] = [
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
+    question: 'Do you really work with all credit scores, from 720+ down to sub-500?',
+    answer:
+      'Yes! Because we partner with national prime banks, local credit unions, and specialized fresh-start lenders, we help 720+ buyers lock in great rates, help rebuilding buyers get comfortable payments, and help sub-500 buyers get approved without judgment.',
+  },
+  {
     question: 'Can I get a loan during Chapter 13?',
     answer:
-      'Yes. You can finance a car, SUV, or truck while in an active Chapter 13 bankruptcy. It requires approval from your Chapter 13 trustee or bankruptcy court. With 43 years of experience, Manny Lopez prepares an itemized, trustee-compliant Buyer’s Order and payment worksheet for your attorney so you can get your motion approved smoothly without surprise markups.',
+      'Yes. You can finance a car, SUV, or truck while in an active Chapter 13 bankruptcy with approval from your Chapter 13 trustee or bankruptcy court. With 43 years of experience, Manny Lopez prepares an itemized, trustee-compliant Buyer’s Order and payment worksheet for your attorney so your approval goes smoothly.',
   },
   {
     question: 'What documents do I need to bring?',
     answer:
-      'Please bring your valid driver’s license, your most recent 30 days of paystubs (or verifiable income documentation), current proof of residence (such as a utility bill or lease), and any bankruptcy paperwork you have on hand—such as your 341 meeting notice, bankruptcy petition/case number, Chapter 13 trustee approval letter (if applicable), or discharge order.',
+      'Please bring your valid driver’s license, your most recent 30 days of paystubs (or verifiable income documentation), and current proof of residence (such as a utility bill or lease). If you are in an active or recent bankruptcy, also bring your 341 meeting notice, case number, trustee letter, or discharge order.',
   },
   {
-    question: 'Can I finance a vehicle while in an open Chapter 7?',
+    question: 'How does Manny’s 43 years of experience help my approval?',
     answer:
-      'Yes. In many cases, our fresh-start auto lenders can approve financing for an open Chapter 7 right after your 341 meeting of creditors, or immediately once your discharge is entered. Lenders look primarily at your current income stability and job history rather than your past credit score.',
-  },
-  {
-    question: 'How does Manny’s 43 years of experience help my bankruptcy approval?',
-    answer:
-      'Many dealerships do not understand trustee payment caps, 341 meeting timing, or special-finance underwriting rules—leading to wasted time or high-fee rejections. Manny Lopez uses 43 years of relationships and hands-on experience to match you with the right vehicle, lender, and fair structure from day one.',
+      'Experience matters most when matching your exact credit profile—whether 720+, rebuilding, sub-500, or bankruptcy—with the right bank and vehicle. With 43 years in the car business, Manny knows how to structure an honest, comfortable approval without wasting your time.',
   },
   {
     question: 'Do you carry Cars, SUVs, and Pickup Trucks?',
     answer:
-      'Yes. Across our Moore, OK and Madill, Oklahoma network, we carry dependable commuter cars, roomy family SUVs, and work-ready pickup trucks. Call or text Manny directly at (405) 401 7768 or email mlopez@woodyford.com to discuss what fits your budget.',
+      'Yes. Across our Moore, OK and Madill, Oklahoma family network, we offer dependable commuter cars, roomy family SUVs, and work-ready pickup trucks. Call or text Manny directly at (405) 401 7768 or email mlopez@woodyford.com to find the right fit.',
   },
   {
-    question: 'Will this auto loan help rebuild my credit after bankruptcy?',
+    question: 'Will financing here help build or rebuild my credit score?',
     answer:
-      'Yes. Consistent, on-time payments on an auto loan are one of the fastest ways to rebuild after bankruptcy. Our lending partners report monthly to Experian, Equifax, and TransUnion so your positive payment history counts.',
+      'Yes. Consistent, on-time payments on your auto loan are reported monthly to Experian, Equifax, and TransUnion—helping sub-500 and rebuilding buyers strengthen their credit score over time.',
   },
 ];

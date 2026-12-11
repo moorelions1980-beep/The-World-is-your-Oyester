@@ -13,11 +13,11 @@ import { MissionAndTrust } from './components/MissionAndTrust';
 import { Navbar } from './components/Navbar';
 import { PaymentAndPreQual } from './components/PaymentAndPreQual';
 import { WhyChooseUs } from './components/WhyChooseUs';
-import { type BankruptcyPathway } from './data/dealershipData';
+import { type CreditPathwayId } from './data/dealershipData';
 
 export default function App() {
   const [selectedPathway, setSelectedPathway] =
-    useState<BankruptcyPathway['id']>('ch13-trustee');
+    useState<CreditPathwayId>('rebuilding-600');
 
   function scrollToPreQual() {
     const target = document.getElementById('pre-qualify');
@@ -26,13 +26,13 @@ export default function App() {
     }
   }
 
-  function handleSelectPathwayForPreQual(pathwayId: BankruptcyPathway['id']) {
+  function handleSelectPathwayForPreQual(pathwayId: CreditPathwayId) {
     setSelectedPathway(pathwayId);
     scrollToPreQual();
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-stone-900">
       <Navbar />
       <main className="flex-1">
         <Hero />

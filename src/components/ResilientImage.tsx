@@ -21,9 +21,9 @@ export function ResilientImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 text-slate-200 p-4 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#182334] via-[#1B365D] to-[#182334] text-stone-200 p-4 text-center ${className}`}
       >
-        <Car className="w-6 h-6 text-sky-300 mb-1.5" strokeWidth={1.75} />
+        <Car className="w-6 h-6 text-amber-300 mb-1.5" strokeWidth={1.75} />
         <span className="font-display text-xs font-semibold tracking-tight text-white">
           {fallbackTitle}
         </span>
